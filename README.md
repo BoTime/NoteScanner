@@ -79,6 +79,15 @@ The public page is deployed from `site/` to
 <https://botime.github.io/NoteScanner/> by `.github/workflows/pages.yml` on
 every push to `main`.
 
+Segmentation on that page is entirely local. Transcription is the one optional
+step that is not: after a run, a visitor can paste their own Anthropic API key
+and have the selected notes transcribed. Each selected note is cropped in the
+browser and the crop is sent straight to `api.anthropic.com` with that key —
+there is no server in between. The key is held in memory only (no storage, no
+cookie, no URL; `site/key-handling.test.ts` enforces that), and the page shows
+the tokens used and an estimated cost from the list prices in
+`site/ocr/pricing.ts`, which need updating when Anthropic's prices change.
+
 ## `note-scanner/segmenter` (optional, prototype)
 
 An in-browser everything-mode segmenter: it runs SAM on WebGPU in a module
