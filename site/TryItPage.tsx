@@ -10,6 +10,7 @@ import {
 } from '../src/segmenter';
 import cafeTableUrl from '../samples/cafe-table.jpg';
 import stickyNotesUrl from '../samples/sticky-notes.jpg';
+import { OcrPanel } from './OcrPanel';
 import { progressLine, statLine } from './page-text';
 
 const REPO_URL = 'https://github.com/BoTime/NoteScanner';
@@ -161,8 +162,8 @@ export function TryItPage() {
       <h1 style={{ marginBottom: 4 }}>Try note-scanner</h1>
       <p data-testid="site-tagline" style={{ marginTop: 0, color: '#374151' }}>
         Segments a photo into individual notes and objects with SlimSAM, running on{' '}
-        <strong>WebGPU in your own browser</strong>. Your image never leaves this page —
-        nothing is uploaded.
+        <strong>WebGPU in your own browser</strong>. Your image never leaves this page
+        unless you ask for a transcription below — segmenting uploads nothing.
       </p>
 
       <section
@@ -270,6 +271,10 @@ export function TryItPage() {
             maxHeight="70vh"
           />
         </div>
+      )}
+
+      {image && (
+        <OcrPanel image={image} segments={segments} selected={selected} disabled={running} />
       )}
 
       <footer data-testid="site-footer" style={{ marginTop: 24, color: '#6b7280' }}>
